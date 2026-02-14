@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For My Ashu 💕</title>
+    <link rel="icon" type="image/x-icon" href="favicon.png">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start; /* important */
+  justify-content: center;
+  background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+  background-size: 400% 400%;
+  animation: bgMove 20s linear infinite;
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden; /* only hide sideways */
+  overflow-y: auto;   /* allow vertical scroll */
+  padding: 40px 0;    /* breathing space */
+}
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+  width: min(92%, 440px);
+  padding: 35px 25px 40px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(18px);
+  border-radius: 28px;
+  text-align: center;
+  max-height: none;
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.25),
+    inset 0 0 0 1px rgba(255,255,255,0.4);
+  position: relative;
+  animation: cardIn 1s ease;
+}
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(30px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 30px;
+      background: linear-gradient(120deg, #ff4d6d, #ff9a9e, #fbc2eb);
+      z-index: -1;
+      filter: blur(20px);
+      opacity: 0.7;
+    }
+
+    .emoji {
+      font-size: 60px;
+      margin-bottom: 15px;
+      animation: heartbeat 1.8s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    /* Photo Frame */
+    .photo-frame {
+      margin-bottom: 20px;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      border-radius: 18px;
+      border: 6px solid white;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      transition: transform 0.4s ease;
+    }
+
+    .photo-frame img:hover {
+      transform: scale(1.03);
+    }
+
+    .love-note {
+      margin-top: 15px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 15px;
+      border-radius: 16px;
+      font-size: 14px;
+      color: #4a1c2f;
+      font-style: italic;
+      line-height: 1.6;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 26px;
+      color: #4a1c2f;
+      margin-bottom: 25px;
+      line-height: 1.35;
+    }
+
+    .buttons {
+      position: relative;
+      height: 80px;
+    }
+
+    button {
+  position: absolute;
+  padding: 14px 36px;
+  border-radius: 40px;
+  border: none;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, left 0.25s ease, top 0.25s ease;
+}
+
+    button:active {
+      transform: scale(0.94);
+    }
+
+    #yes {
+      left: 12%;
+      background: linear-gradient(135deg, #ff4d6d, #ff758f);
+      color: #fff;
+      box-shadow: 0 15px 35px rgba(255,77,109,0.55);
+    }
+
+    #yes:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px rgba(255,77,109,0.7);
+    }
+
+    #no {
+      left: 55%;
+      background: rgba(255,255,255,0.9);
+      color: #777;
+    }
+
+    .hint {
+      margin-top: 28px;
+      font-size: 13px;
+      color: #6b6b6b;
+      font-style: italic;
+    }
+
+    .heart {
+  position: fixed;
+  bottom: -20px;
+  animation: floatUp linear forwards;
+  pointer-events: none;
+  will-change: transform;
+}
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-120vh) scale(1.8);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h2 { font-size: 22px; }
+      button { padding: 12px 28px; font-size: 15px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <div class="emoji">🐱❤️</div>
+
+    <div class="photo-frame">
+      <img src="ashu .jpg" alt="Ashu & Me">
+      <div class="love-note">
+        To my Ashu 💕<br><br>
+        Every day with you feels like magic.
+        You are my peace, my chaos, my everything.
+        I’m so lucky to call you mine 🌸<br><br>
+        — Yours always, Rithvik 💖
+      </div>
+    </div>
+
+    <h2>Ashu,<br>will you be my forever Valentine? 💗</h2>
+
+    <div class="buttons">
+      <button id="yes">Yes 💖</button>
+      <button id="no">No 🙈</button>
+    </div>
+
+    <div class="hint">Some love stories don’t allow “no” ✨</div>
+  </div>
+
+  <audio id="hoverSound" src="Wrong_Answer_Sound_effect_320k.mp3"></audio>
+  <audio id="yesSound" src="CROWD_CHEER_SOUND_EFFECT_320k.mp3"></audio>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const card = document.querySelector(".card");
+    const hoverSound = document.getElementById("hoverSound");
+    const yesSound = document.getElementById("yesSound");
+
+    // noBtn.addEventListener("mouseenter", () => {
+    //   hoverSound.currentTime = 0;
+    //   hoverSound.play();
+
+    //   const cardRect = card.getBoundingClientRect();
+    //   const btnRect = noBtn.getBoundingClientRect();
+
+    //   const maxX = cardRect.width - btnRect.width - 10;
+    //   const maxY = cardRect.height - btnRect.height - 10;
+
+    //   noBtn.style.left = Math.random() * maxX + "px";
+    //   noBtn.style.top = Math.random() * maxY + "px";
+    // });
+    noBtn.addEventListener("click", () => {
+  hoverSound.currentTime = 0;
+  hoverSound.play();
+  yesBtn.style.transform = "scale(1.2)";
+
+  noBtn.style.transition = "all 0.4s ease";
+  noBtn.style.opacity = "0";
+  noBtn.style.transform = "scale(0.5)";
+
+  setTimeout(() => {
+    noBtn.style.display = "none";
+  }, 400);
+});
+
+    yesBtn.addEventListener("click", () => {
+      yesSound.play();
+
+      confetti({
+        particleCount: 260,
+        spread: 120,
+        origin: { y: 0.65 }
+      });
+
+      setTimeout(() => {
+        alert("You just made me the happiest husband alive 💕 my cute little Ashu .... I love you Soooooo much my Ashu bacha ❤️❤️❤️❤️❤️❤️❤️❤️❤️");
+      }, 500);
+    });
+
+    function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = Math.random() > 0.5 ? "❤️" : "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 18 + 16 + "px";
+  heart.style.animationDuration = Math.random() * 2 + 5 + "s";
+  heart.style.opacity = Math.random() * 0.4 + 0.6;
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 7000);
+}
+
+setInterval(createHeart, 600); // slower = smoother
+
+  </script>
+
+</body>
+</html>
